@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"> 
+	<head>
+		<title>Home</title>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="LoginStyle.css">
+	</head>
+	
+	<!--<div style="color: #E91E63; background-color: #0F52BA;">
+		<h1>Front Page</h1>
+		</div>-->
+		
+	<body>
+	<header>
+	<input type="radio" name= "radio" id= "open" >
+	<input type="radio" name= "radio" id= "close" checked>
+	
+		<nav>
+			<h1><a href="index.html">FrostChem</a></h1>
+			<ul class="navbar">
+				<li><a href="Index.html">Home</a></li>
+				<li><a href="Products.html">Products</a></li>
+				<li><a href="About.html">About</a></li>
+				<li><a href="Cart.html">Cart</a></li>
+				<li><a href="Checkout.html">Checkout</a></li>
+				<button class="btnLogin-popup"><a href="Login.html">Login</a></button>
+			</ul>
+			
+			<ul class="sidebar">
+				<li><a href="Products.html">Products</a></li>
+				<li><a href="About.html">About</a></li>
+				<li><a href="Cart.html">Cart</a></li>
+				<li><a href="Checkout.html">Checkout</a></li>
+				<li><a href="Login.html">Login</a></li>
+			</ul>
+			
+			
+			<label class="hamburger" for="open">
+				<span></span>
+				<span></span>
+				<span></span>
+			</label>
+				
+			<label class="cross" for="close">
+				<span></span>
+				<span></span>
+			</label>
+		</nav>
+	</header>
+	
+	<div class="wrapper">
+		<span class="icon-close">
+			<a href="Products.html"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a>
+		</span>
+		<div class="form-box login">
+			<h2>Login</h2>
+			<form id="loginForm" action="#">
+				<div class="input-box">
+					<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="#000000"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280 320-200v-80L480-520 160-720v80l320 200Z"/></svg></span>
+					<input type="email" required>
+					<label>Email</label>
+				</div>
+				<div class="input-box">
+					<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="#000000"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg></span>
+					<input type="Password" required>
+					<label>Password</label>
+				</div>
+				<div class="remember-forgot">
+					<label><input type="checkbox">
+					Remember me</label>
+					<a href="#">Forgot Password?</a>
+				</div>
+				<button type="submit" class="btn">Login</button>
+				
+				<div class="login-register">
+					<p>Don't have an account? <a 
+					href="#" class="register-link">Register</a></p>
+				</div>
+			</form>
+		</div>
+		
+		
+		<div class="form-box register">
+			<h2>Register</h2>
+			<form id="registerForm" action="#">
+				<div class="input-box">
+					<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg></span>
+					<input type="text" required>
+					<label>Username</label>
+				</div>
+				
+				<div class="input-box">
+					<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="#000000"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280 320-200v-80L480-520 160-720v80l320 200Z"/></svg></span>
+					<input type="email" required>
+					<label>Email</label>
+				</div>
+				
+				<div class="input-box">
+					<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="#000000"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg></span>
+					<input type="Password" required>
+					<label>Password</label>
+				</div>
+				<div class="remember-forgot">
+					<label><input type="checkbox">
+					I've read and agree to the terms & conditions</label>
+				</div>
+				<button type="submit" class="btn">Register</button>
+				
+				<div class="login-register">
+					<p>Already have an account? <a 
+					href="#" class="login-link">Login</a></p>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	
+	<script src="Script.js"></script>
+	
+	</body>
+	</html>	

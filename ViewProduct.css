@@ -1,0 +1,346 @@
+ :root{
+--nav-color: rgba(31, 81, 255, 0.5);
+--navborder-color: yellow;
+--Bcolor: #25292e;
+--body-font: Comic Sans MS, Comic Sans, cursive;
+--p-color: #25292e;
+--default-color: white;
+--h2-color: #333333;
+}
+
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.container{
+
+}
+
+nav{
+	text-decoration: none;
+	background-color: var(--nav-color); 
+	display: flex;
+	justify-content: space-between;
+	padding: 0px 25px 0px 25px;
+	align-items: center; 
+	font-family: calibri; 	
+	border-color:#25292e;
+	border-style: solid;
+	border-width: 0.5px;
+	box-shadow: 4px 4px 7px rgba(255, 255, 255, 0.2);
+}
+
+nav ul{
+	display: flex;
+	list-style: none;
+	align-items: center;
+}
+
+nav li{
+	height: 60px;
+	display: flex;
+	align-items: center;
+}
+
+nav h1 a{
+	height: 80%;
+	display: flex;
+	align-items: center;
+	text-decoration: none;
+	padding: 10px 20px;
+	font-family: var(--body-font); 
+	color: var(--default-color);
+}
+	
+nav li a{
+	height: 80%;
+	display: flex;
+	align-items: center;
+	text-decoration: none;
+	padding: 10px 20px;
+	color: var(--default-color); 
+	font-size: 18px; 
+	font-weight: bold; 
+	border-radius: 5px;
+	transition: 0.2s;
+}
+
+nav li a:hover{
+      color: yellow;
+	  
+}
+/*nav h1 a{
+	font-family: var(--body-font); 
+	color: var(--default-color);
+}*/
+nav h1 a:hover{
+	color: yellow;
+}
+.navbar{
+	 text-align: right;
+}
+
+.sidebar{
+	position: fixed;
+	top: 0;
+	right: 0;
+	background-color: rgba(31, 81, 255, 0.5);
+	backdrop-filter: blur(20px);
+	width: 250px;
+	height: 100vh;
+	box-shadow: -10px 0 10px rgba(255, 255, 255, 0.2);
+	display: none;
+	align-items: flex-start;
+	justify-content: flex-start;
+	flex-direction: column;
+}
+
+.sidebar li{
+	width: 100%;
+}
+
+.sidebar a{
+	width: 100%
+}
+
+input[type="radio"]{
+	opacity: 0;
+	position: absolute;
+}
+button a{
+	text-decoration: none;
+}
+
+.btnLogin-popup{
+	width: 95px;
+	height: 50px;
+	background: transparent;
+	border: 2px solid #fff;
+	outline: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 18px; 
+	font-weight: bold; 
+	color: #fff;
+	transition: 0.2s;
+}
+
+.btnLogin-popup a{
+	color: #fff;
+	padding: 11.5px 20px;
+}
+
+.btnLogin-popup a:hover{
+	color: #162938;
+	width: 95px;
+	height: 50px;
+	border: 2px solid #fff;
+	background-color: #fff;
+	border-radius: 5px;
+}
+
+.btnLogin-popup:hover{
+	background: #fff; 
+	color: #162938;
+}
+
+.btn{
+	width: 100%;
+	height: 45px;
+	background: rgba(255,0,0,0.7);
+	backdrop-filter: blur(20px);
+	box-shadow: 0px 0 10px rgba(255, 255, 255, 0.2);
+	border: none;
+	outline: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 1em;
+	color: #fff;
+	font-weight: 500;
+}
+
+@media (max-width: 600px){
+	
+	.container {
+    min-width: 600px;
+	}
+	
+	nav .navbar li{
+		display: none;
+	}
+		
+	nav .navbar button{
+		display: none;
+	}
+	
+	label{
+		display: block;
+		cursor: pointer;
+	}
+	
+	label.hamburger span{
+		display: block;
+		background: white;
+		height: 3px;
+		width: 28px;
+		margin: 7px;
+	}
+	
+	label.cross span:nth-child(1){
+		display: block;
+		background: white;
+		height: 4px;
+		width: 30px;
+		transform-origin: 0 0;
+		transform: rotate(45deg);
+		margin-top: 0px;
+	}
+	
+	label.cross span:nth-child(2){
+		display: block;
+		background: white;
+		height: 4px;
+		width: 30px;
+		transform-origin: 0 100%;
+		transform: rotate(-45deg);
+		margin-top: 17px;
+	}
+	
+	input#open:checked ~ nav label.hamburger{
+		display: none;
+	}
+		
+	input#close:checked ~ nav label.cross{
+		display: none;
+	}
+	
+input#open:checked ~ nav .sidebar {
+    position: fixed;
+    background-color: rgba(31, 81, 255, 0.5);
+    backdrop-filter: blur(30px);
+    width: 250px;
+    height: 100vh;
+    box-shadow: -10px 0 10px rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    top: 65.5px;
+    right: 0;
+    z-index: 9999; /* Ensures it overlays login/register wrapper */
+}
+
+/* Adjust links spacing inside the sidebar */
+nav.sidebar a {
+    margin: 20px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 9998; /* just below the sidebar */
+    display: none;
+}
+
+/* Show overlay when sidebar is active */
+input#open:checked ~ nav ~ .wrapper::before {
+    display: block;
+}
+}
+
+body{ 
+	  background-color: var(--Bcolor);
+    }
+	
+h1{
+	font-family: var(--body-font); 
+	color: var(--default-color);
+}
+
+h2{
+	font-family: var(--body-font); 
+	color:  var(--default-color);
+}
+
+
+/*p{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}*/
+
+p {
+	text-align: center;
+	align-items: center;
+	color: yellow;
+	font-family: "Inter", sans-serif;
+}
+ 
+ 
+ .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 0 auto 20px auto;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d7c2d;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .buttons a, .buttons button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            background-color: #1e63ff;
+            transition: 0.3s;
+        }
+
+        .buttons a:hover, .buttons button:hover {
+            background-color: #0048d6;
+        }
+		

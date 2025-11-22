@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"> 
+	<head>
+		<title>Home</title>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="Cart.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+	
+	</head>
+	
+	<!--<div style="color: #E91E63; background-color: #0F52BA;">
+		<h1>Front Page</h1>
+		</div>-->
+		
+	<body>
+	<header>
+<input type="radio" name= "radio" id= "open" >
+	<input type="radio" name= "radio" id= "close" checked>
+	
+		<nav>
+			<h1><a href="index.html">FrostChem</a></h1>
+			<ul class="navbar">
+				<li><a href="Products.html">Products</a></li>
+				<li><a href="About.html">About</a></li>
+				<li><a href="Cart.html">Cart</a></li>
+				<li><a href="Checkout.html">Checkout</a></li>
+				<button class="btnLogin-popup"><a href="Login.html">Login</a></button>
+			</ul>
+			
+			<ul class="sidebar">
+				<li><a href="Products.html">Products</a></li>
+				<li><a href="About.html">About</a></li>
+				<li><a href="Cart.html">Cart</a></li>
+				<li><a href="Checkout.html">Checkout</a></li>
+				<li><a href="Login.html">Login</a></li>
+			</ul>
+			
+			
+			<label class="hamburger" for="open">
+				<span></span>
+				<span></span>
+				<span></span>
+			</label>
+				
+			<label class="cross" for="close">
+				<span></span>
+				<span></span>
+			</label>
+		</nav>
+	</header>
+	
+	</br></br>
+	<!--<div class="headshot">
+				<a href="mailto:2403120@utech.edu.jm">
+				<img src="images/Chemistry.webp" alt="Headshot photo">
+				</a>
+	<p></br>Name: Adrian McCrae</br>ID#: 2403120</br>Module Code: CIT2011</br>Assignment Name: Individual Assignment #2</br></p>
+	<p><a href="mailto:2403120@utech.edu.jm">Email us?</a></p>-->
+<div class="container">
+
+<h1>Checkout</h1>
+
+<div class="cart-container">
+
+  <!-- Cart Summary -->
+  <div class="cart-box">
+    <h3>Order Summary</h3>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (USD)</th>
+          <th>Quantity</th>
+          <th>Sub-Total</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Summary / Total -->
+  <div class="summary-box">
+    <div class="summary-item"><span>Subtotal:</span> <span id="subtotal">$0.00</span></div>
+    <div class="summary-item"><span>Discount (5%):</span> <span id="discount">$0.00</span></div>
+    <div class="summary-item"><span>Tax (15%):</span> <span id="tax">$0.00</span></div>
+    <div class="summary-item total"><span>Total:</span> <span id="total">$0.00</span></div>
+  </div>
+
+</div>
+
+<!-- Shipping Info -->
+<div class="checkout-form">
+  <h3>Shipping Details</h3>
+  <form id="checkoutForm">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="address">Address</label>
+      <textarea id="address" placeholder="Enter your shipping address" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="payment">Amount Being Paid (USD)</label>
+      <input type="number" id="payment" placeholder="0.00" min="0" step="0.01" required>
+    </div>
+
+    <div class="form-buttons">
+      <button type="button" class="btn-confirm" onclick="confirmOrder()">Confirm</button>
+      <button type="button" class="btn-cancel" onclick="cancelOrder()">Cancel</button>
+      <button type="button" class="btn-clear" onclick="clearCart()">Clear All</button>
+      <button type="button" class="btn-close" onclick="closeCheckout()">Close</button>
+    </div>
+  </form>
+</div>
+
+<script src="cart.js"></script>
+
+<script>
+// Load cart when page opens
+document.addEventListener("DOMContentLoaded", loadCartPage);
+
+// Confirm Order
+function confirmOrder() {
+  const name = document.getElementById("name").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const payment = parseFloat(document.getElementById("payment").value);
+  const total = parseFloat(document.getElementById("total").textContent.replace('$',''));
+
+  if(!name || !address || isNaN(payment)) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  if(payment < total) {
+    alert(`Payment is insufficient. Total is $${total.toFixed(2)}.`);
+    return;
+  }
+
+  alert(`Order Confirmed!\n\nName: ${name}\nAddress: ${address}\nTotal Paid: $${payment.toFixed(2)}`);
+  localStorage.removeItem("cart");
+  loadCartPage();
+  document.getElementById("checkoutForm").reset();
+}
+
+// Cancel Order
+function cancelOrder() {
+  if(confirm("Are you sure you want to cancel the order?")) {
+    window.location.href = "Products.html";
+  }
+}
+
+// Clear All Cart Items
+function clearCart() {
+  if(confirm("Are you sure you want to clear the cart?")) {
+    localStorage.removeItem("cart");
+    loadCartPage();
+  }
+}
+
+// Close Checkout Page
+function closeCheckout() {
+  window.location.href = "Products.html";
+}
+</script>
+
+</body>
+</html>
